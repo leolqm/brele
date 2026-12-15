@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conociéndote un poco más ✨</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            background-image: linear-gradient(to top, #fad0c4 0%, #ffd1ff 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #4a4a4a;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 35px 30px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+        h1 {
+            font-size: 1.6rem;
+            color: #d65a84;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+        p.subtitle {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #777;
+            margin-bottom: 25px;
+        }
+        .question-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+            color: #555;
+        }
+        input[type="text"], textarea, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #f0e1e6;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.3s;
+            background: #fff;
+        }
+        input[type="text"]:focus, textarea:focus, select:focus {
+            border-color: #d65a84;
+        }
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(45deg, #ff758c 0%, #ff7eb3 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 117, 140, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 117, 140, 0.5);
+        }
+        #resultado {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff5f8;
+            border-radius: 12px;
+            border: 1px dashed #d65a84;
+            text-align: center;
+        }
+        #textoCopiado {
+            font-size: 0.85rem;
+            color: #555;
+            white-space: pre-line;
+            text-align: left;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>✨ Test rápido de gustos ✨</h1>
+    <p class="subtitle">Rellena esto para saber un poquito más sobre ti</p>
+
+    <form id="gustosForm">
+        <div class="question-group">
+            <label>1. ¿Cuál es tu comida favorita (esa que nunca rechazarías)? 🍕</label>
+            <input type="text" id="q1" placeholder="Ej. Sushi, tacos, pasta..." required>
+        </div>
+
+        <div class="question-group">
+            <label>2. Plan ideal para un domingo por la tarde 🛋️</label>
+            <select id="q2">
+                <option value="Manta, peli y algo rico">Manta, peli y algo rico</option>
+                <option value="Salir a tomar un café o merendar">Salir a tomar un café o merendar</option>
+                <option value="Paseo al aire libre / naturaleza">Paseo al aire libre / naturaleza</option>
+                <option value="Improvisar sobre la marcha">Improvisar sobre la marcha</option>
+            </select>
+        </div>
+
+        <div class="question-group">
+            <label>3. Una canción o artista que no paras de escuchar 🎧</label>
+            <input type="text" id="q3" placeholder="Tu tema en bucle ahora mismo..." required>
+        </div>
+
+        <div class="question-group">
+            <label>4. ¿Qué pequeño detalle te alegra el día al instante? 🌸</label>
+            <input type="text" id="q4" placeholder="Ej. Un café sorpresa, un mensaje..." required>
+        </div>
+
+        <div class="question-group">
+            <label>5. Si pudieras viajar mañana mismo, ¿a dónde irías? ✈️</label>
+            <input type="text" id="q5" placeholder="Playa, montaña, alguna ciudad..." required>
+        </div>
+
+        <button type="submit" class="btn">Guardar mis respuestas 💌</button>
+    </form>
+
+    <div id="resultado">
+        <strong>¡Listo! 🎉</strong>
+        <p style="font-size: 0.85rem; margin-top: 5px;">Copia tus respuestas y mándamelas por chat:</p>
+        <div id="textoCopiado"></div>
+        <button class="btn" onclick="copiarTexto()" style="background: #6c5ce7; box-shadow: none;">Copiar texto 📋</button>
+    </div>
+</div>
+
+<script>
+    document.getElementById('gustosForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const r1 = document.getElementById('q1').value;
+        const r2 = document.getElementById('q2').value;
+        const r3 = document.getElementById('q3').value;
+        const r4 = document.getElementById('q4').value;
+        const r5 = document.getElementById('q5').value;
+
+        const resumen = `✨ Mis respuestas ✨\n\n🍕 Comida top: ${r1}\n🛋️ Domingo ideal: ${r2}\n🎧 En bucle: ${r3}\n🌸 Me alegra el día: ${r4}\n✈️ Destino soñado: ${r5}`;
+
+        document.getElementById('textoCopiado').innerText = resumen;
+        document.getElementById('resultado').style.display = 'block';
+    });
+
+    function copiarTexto() {
+        const texto = document.getElementById('textoCopiado').innerText;
+        navigator.clipboard.writeText(texto).then(() => {
+            alert('¡Copiado! Ya puedes pegarlo en WhatsApp o Instagram 😊');
+        });
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Santa Biblia - Reina Valera 1960 | Para Brenda</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --pink-50: #fff5f7;
+            --pink-100: #ffe3e9;
+            --pink-200: #ffccd6;
+            --pink-300: #ffa3b3;
+            --pink-400: #ff6680;
+            --pink-500: #e63956;
+            --pink-600: #c22542;
+            --pink-700: #9e1b33;
+            --rose-bg: #fff9fa;
+            --rose-card: #ffffff;
+            --text-main: #4a3b40;
+            --text-muted: #826e75;
+            --sidebar-width: 300px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--rose-bg);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* App Container */
+        .app-container {
+            display: flex;
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Sidebar Navigation */
+        aside {
+            width: var(--sidebar-width);
+            background: var(--rose-card);
+            border-right: 1px solid var(--pink-200);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            transition: var(--transition);
+            box-shadow: 4px 0 20px rgba(230, 57, 86, 0.05);
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            background: linear-gradient(135deg, var(--pink-100), var(--pink-200));
+            border-bottom: 1px solid var(--pink-200);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .sidebar-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--pink-700);
+            font-weight: 700;
+        }
+
+        .close-sidebar {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--pink-700);
+            cursor: pointer;
+        }
+
+        .search-box {
+            padding: 15px;
+            border-bottom: 1px solid var(--pink-100);
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 15px;
+            border-radius: 20px;
+            border: 1px solid var(--pink-300);
+            background: var(--pink-50);
+            font-family: inherit;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .search-box input:focus {
+            border-color: var(--pink-500);
+            box-shadow: 0 0 0 3px rgba(230, 57, 86, 0.1);
+        }
+
+        .books-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px;
+        }
+
+        .book-item {
+            padding: 10px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            margin-bottom: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .book-item:hover {
+            background-color: var(--pink-100);
+            color: var(--pink-700);
+        }
+
+        .book-item.active {
+            background-color: var(--pink-500);
+            color: white;
+            box-shadow: 0 4px 12px rgba(230, 57, 86, 0.2);
+        }
+
+        /* Main Reading Area */
+        main {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            transition: var(--transition);
+        }
+
+        header.top-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--pink-200);
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 90;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: var(--pink-100);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            color: var(--pink-600);
+            font-size: 1.1rem;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .menu-toggle:hover {
+            background: var(--pink-200);
+        }
+
+        .current-location {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--pink-700);
+        }
+
+        .chapter-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .chapter-select {
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: 1px solid var(--pink-300);
+            background: white;
+            font-family: inherit;
+            font-weight: 600;
+            color: var(--pink-700);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .nav-btn {
+            background: var(--pink-500);
+            color: white;
+            border: none;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 10px rgba(230, 57, 86, 0.2);
+        }
+
+        .nav-btn:hover {
+            background: var(--pink-600);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn:disabled {
+            background: var(--pink-200);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Reader Content */
+        .reader-content {
+            flex: 1;
+            max-width: 850px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .verse-card {
+            background: var(--rose-card);
+            border-radius: 16px;
+            padding: 30px 40px;
+            box-shadow: 0 10px 30px rgba(230, 57, 86, 0.04);
+            border: 1px solid var(--pink-100);
+            margin-bottom: 20px;
+        }
+
+        .verse-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            line-height: 1.9;
+            color: var(--text-main);
+        }
+
+        .verse-number {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--pink-500);
+            vertical-align: super;
+            margin-right: 6px;
+            background: var(--pink-50);
+            padding: 2px 6px;
+            border-radius: 6px;
+            border: 1px solid var(--pink-200);
+        }
+
+        .loading, .error-msg {
+            text-align: center;
+            padding: 60px 20px;
+            font-size: 1.1rem;
+            color: var(--pink-600);
+        }
+
+        .loading i {
+            font-size: 2.5rem;
+            animation: spin 1s linear infinite;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: linear-gradient(to top, var(--pink-100), transparent);
+            font-weight: 600;
+            color: var(--pink-700);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border-top: 1px solid var(--pink-200);
+            margin-top: auto;
+        }
+
+        .tulip-icon {
+            display: inline-block;
+            filter: drop-shadow(0 2px 4px rgba(230, 57, 86, 0.2));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            aside {
+                transform: translateX(-100%);
+            }
+
+            aside.open {
+                transform: translateX(0);
+            }
+
+            main {
+                margin-left: 0;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .close-sidebar {
+                display: block;
+            }
+
+            .verse-card {
+                padding: 20px;
+            }
+
+            .current-location {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--pink-300);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--pink-400);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside id="sidebar">
+            <div class="sidebar-header">
+                <h1><i class="fa-solid fa-book-bible"></i> Santa Biblia</h1>
+                <button class="close-sidebar" id="closeSidebar"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="search-box">
+                <input type="text" id="searchBook" placeholder="Buscar libro...">
+            </div>
+            <div class="books-list" id="booksList">
+                <!-- Books will be populated here -->
+            </div>
+        </aside>
+
+        <!-- Main Area -->
+        <main>
+            <header class="top-nav">
+                <div class="nav-left">
+                    <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+                    <div class="current-location" id="currentLocation">Génesis 1</div>
+                </div>
+                <div class="chapter-controls">
+                    <button class="nav-btn" id="prevBtn" title="Capítulo anterior"><i class="fa-solid fa-chevron-left"></i></button>
+                    <select class="chapter-select" id="chapterSelect"></select>
+                    <button class="nav-btn" id="nextBtn" title="Capítulo siguiente"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+            </header>
+
+            <div class="reader-content" id="readerContent">
+                <div class="loading">
+                    <i class="fa-solid fa-spinner"></i>
+                    <p>Cargando la palabra...</p>
+                </div>
+            </div>
+
+            <footer>
+                <span>Con mucho cariño para Brenda</span>
+                <span class="tulip-icon" title="Tulipán rosado">🌷</span>
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        const API_VERSION = 'RV1960';
+        let books = [];
+        let currentBookId = 1;
+        let currentChapter = 1;
+        let maxChapters = 50;
+
+        const sidebar = document.getElementById('sidebar');
+        const menuToggle = document.getElementById('menuToggle');
+        const closeSidebar = document.getElementById('closeSidebar');
+        const booksList = document.getElementById('booksList');
+        const searchBook = document.getElementById('searchBook');
+        const currentLocation = document.getElementById('currentLocation');
+        const readerContent = document.getElementById('readerContent');
+        const chapterSelect = document.getElementById('chapterSelect');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        // Toggle sidebar on mobile
+        menuToggle.addEventListener('click', () => sidebar.classList.add('open'));
+        closeSidebar.addEventListener('click', () => sidebar.classList.remove('open'));
+
+        // Load Books from Bolls Life API
+        async function loadBooks() {
+            try {
+                const response = await fetch(`https://bolls.life/get-books/${API_VERSION}/`);
+                books = await response.json();
+                renderBooks(books);
+                loadChapter(currentBookId, currentChapter);
+            } catch (error) {
+                readerContent.innerHTML = `<div class="error-msg"><p>Error al cargar los libros de la Biblia. Verifica tu conexión a internet.</p></div>`;
+            }
+        }
+
+        function renderBooks(booksToRender) {
+            booksList.innerHTML = '';
+            booksToRender.forEach(book => {
+                const item = document.createElement('div');
+                item.className = `book-item ${book.bookid === currentBookId ? 'active' : ''}`;
+                item.innerHTML = `<span>${book.name}</span> <span style="font-size:0.8rem; opacity:0.7;">${book.chapters} cap</span>`;
+                item.addEventListener('click', () => {
+                    currentBookId = book.bookid;
+                    currentChapter = 1;
+                    maxChapters = book.chapters;
+                    updateActiveBookUI();
+                    setupChapters();
+                    loadChapter(currentBookId, currentChapter);
+                    if (window.innerWidth <= 900) {
+                        sidebar.classList.remove('open');
+                    }
+                });
+                booksList.appendChild(item);
+            });
+            setupChapters();
+        }
+
+        function updateActiveBookUI() {
+            document.querySelectorAll('.book-item').forEach((el, index) => {
+                if (books[index].bookid === currentBookId) {
+                    el.classList.add('active');
+                } else {
+                    el.classList.remove('active');
+                }
+            });
+        }
+
+        function setupChapters() {
+            const currentBook = books.find(b => b.bookid === currentBookId);
+            if (!currentBook) return;
+            maxChapters = currentBook.chapters;
+
+            chapterSelect.innerHTML = '';
+            for (let i = 1; i <= maxChapters; i++) {
+                const opt = document.createElement('option');
+                opt.value = i;
+                opt.textContent = `Capítulo ${i}`;
+                if (i === currentChapter) opt.selected = true;
+                chapterSelect.appendChild(opt);
+            }
+
+            currentLocation.textContent = `${currentBook.name} ${currentChapter}`;
+            prevBtn.disabled = (currentBookId === 1 && currentChapter === 1);
+            nextBtn.disabled = (currentBookId === 66 && currentChapter === maxChapters);
+        }
+
+        chapterSelect.addEventListener('change', (e) => {
+            currentChapter = parseInt(e.target.value);
+            loadChapter(currentBookId, currentChapter);
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentChapter > 1) {
+                currentChapter--;
+            } else if (currentBookId > 1) {
+                currentBookId--;
+                const prevBook = books.find(b => b.bookid === currentBookId);
+                maxChapters = prevBook.chapters;
+                currentChapter = maxChapters;
+            }
+            updateActiveBookUI();
+            setupChapters();
+            loadChapter(currentBookId, currentChapter);
+        });
+
+        nextBtn.addEventListener('click', () => {
+            const currentBook = books.find(b => b.bookid === currentBookId);
+            if (currentChapter < currentBook.chapters) {
+                currentChapter++;
+            } else if (currentBookId < 66) {
+                currentBookId++;
+                currentChapter = 1;
+                const nextBook = books.find(b => b.bookid === currentBookId);
+                maxChapters = nextBook.chapters;
+            }
+            updateActiveBookUI();
+            setupChapters();
+            loadChapter(currentBookId, currentChapter);
+        });
+
+        searchBook.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            const filtered = books.filter(b => b.name.toLowerCase().includes(term));
+            renderBooks(filtered);
+        });
+
+        async function loadChapter(bookId, chapter) {
+            readerContent.innerHTML = `
+                <div class="loading">
+                    <i class="fa-solid fa-spinner"></i>
+                    <p>Cargando capítulo...</p>
+                </div>
+            `;
+            const currentBook = books.find(b => b.bookid === bookId);
+            currentLocation.textContent = `${currentBook.name} ${chapter}`;
+
+            try {
+                const response = await fetch(`https://bolls.life/get-chapter/${API_VERSION}/${bookId}/${chapter}/`);
+                const verses = await response.json();
+
+                let html = '<div class="verse-card"><div class="verse-text">';
+                verses.forEach(v => {
+                    html += `<span class="verse-number">${v.verse}</span>${v.text} `;
+                });
+                html += '</div></div>';
+
+                readerContent.innerHTML = html;
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } catch (error) {
+                readerContent.innerHTML = `<div class="error-msg"><p>No se pudo cargar este capítulo. Inténtalo de nuevo.</p></div>`;
+            }
+        }
+
+        // Initialize app
+        loadBooks();
+    </script>
+</body>
+</html>
