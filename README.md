@@ -2,7 +2,9 @@
 
 Una página web hermosa, elegante y completamente responsiva (para móvil y PC) con la **Santa Biblia** (Reina Valera 1960), diseñada con tonos rosados suaves y femeninos. Incluye navegación fluida por todos los libros y capítulos, búsqueda instantánea y un diseño acogedor.
 
-Al pie de página se encuentra la dedicatoria especial: **"Con mucho cariño para Brenda"** acompañada de un icono animado de tulipán rosado 🌷.
+Al abrir la página aparece una portada con la fotografía de tulipanes (`tulipan.png`) de fondo, una Biblia en 3D y pétalos suaves. La Biblia no se mueve sola: salta y se abre **solo cuando haces clic en ella**, y entonces comienza la lectura. Al pie de página, la firma **Brenda** con un tulipán que también salta al hacerle clic.
+
+La lectura conserva el estilo rosado y muestra los **apartados originales de la Reina Valera 1960** (títulos de sección, introducciones de los Salmos, «Selah» y párrafos), además de los títulos por testamento en el índice. La aplicación **recuerda automáticamente el libro, el capítulo y la posición** donde te quedaste la última vez.
 
 ---
 
