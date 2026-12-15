@@ -473,8 +473,12 @@
             position: fixed;
             inset: 0;
             width: 100vw;
+            /* dvh sigue al área visible real: en Safari de iPhone se ajusta
+               cuando aparece/desaparece la barra inferior, sin encoger la tarjeta */
             height: 100vh;
             height: 100svh;
+            height: 100dvh;
+            background: url('tulipan.png') center center / cover no-repeat;
             background-color: #f7d8d2;
             z-index: 1000;
             display: flex;
@@ -483,25 +487,18 @@
             justify-content: flex-start;
             text-align: center;
             padding: 24px;
+            padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
             overflow-y: auto;
             overflow-x: hidden;
             transition: opacity 0.7s ease, transform 0.7s ease;
         }
 
-        /* Fondo fijo a pantalla completa: en iPhone (Safari) llega hasta la barra inferior */
         #welcomeScreen::before {
             content: "";
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 100vh;
-            height: 100lvh;
-            background:
-                linear-gradient(180deg, rgba(255, 250, 248, 0.22), rgba(255, 241, 238, 0.35)),
-                url('tulipan.png') center center / cover no-repeat #f7d8d2;
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(255, 250, 248, 0.22), rgba(255, 241, 238, 0.35));
             pointer-events: none;
-            z-index: -1;
         }
 
         #welcomeScreen::after {
@@ -881,6 +878,7 @@
             .welcome-card {
                 padding: 18px 26px 20px;
                 max-height: 94vh;
+                max-height: 94dvh;
                 overflow-y: auto;
             }
 
