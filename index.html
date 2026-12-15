@@ -474,10 +474,7 @@
             inset: 0;
             width: 100vw;
             height: 100vh;
-            /* En Safari de iPhone, lvh cubre también la zona bajo la barra inferior */
             height: 100svh;
-            height: 100lvh;
-            background: url('tulipan.png') center center / cover no-repeat;
             background-color: #f7d8d2;
             z-index: 1000;
             display: flex;
@@ -491,12 +488,20 @@
             transition: opacity 0.7s ease, transform 0.7s ease;
         }
 
+        /* Fondo fijo a pantalla completa: en iPhone (Safari) llega hasta la barra inferior */
         #welcomeScreen::before {
             content: "";
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(180deg, rgba(255, 250, 248, 0.22), rgba(255, 241, 238, 0.35));
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100vh;
+            height: 100lvh;
+            background:
+                linear-gradient(180deg, rgba(255, 250, 248, 0.22), rgba(255, 241, 238, 0.35)),
+                url('tulipan.png') center center / cover no-repeat #f7d8d2;
             pointer-events: none;
+            z-index: -1;
         }
 
         #welcomeScreen::after {
@@ -763,12 +768,12 @@
             }
 
             .bible-3d {
-                width: 132px;
-                height: 176px;
+                width: 150px;
+                height: 200px;
             }
 
             .cover-sub {
-                font-size: 0.43rem;
+                font-size: 0.46rem;
                 letter-spacing: 0.06em;
             }
         }
@@ -896,9 +901,14 @@
             }
 
             .bible-3d {
-                width: 104px;
-                height: 140px;
+                width: 124px;
+                height: 166px;
                 margin: 2px auto 18px;
+            }
+
+            .cover-sub {
+                font-size: 0.42rem;
+                letter-spacing: 0.04em;
             }
 
             .click-hint {
@@ -911,7 +921,7 @@
         @media (max-height: 520px) and (orientation: landscape) {
             .welcome-card {
                 display: grid;
-                grid-template-columns: 1fr 132px;
+                grid-template-columns: 1fr 148px;
                 grid-template-areas:
                     "title book"
                     "subtitle book"
@@ -954,8 +964,8 @@
 
             .bible-3d {
                 grid-area: book;
-                width: 102px;
-                height: 136px;
+                width: 118px;
+                height: 158px;
                 margin: 0 auto;
             }
 
@@ -973,7 +983,7 @@
             }
 
             .cover-sub {
-                font-size: 0.36rem;
+                font-size: 0.4rem;
                 letter-spacing: 0.03em;
                 margin-top: 7px;
             }
@@ -994,12 +1004,12 @@
             }
 
             .bible-3d {
-                width: 116px;
-                height: 154px;
+                width: 132px;
+                height: 176px;
             }
 
             .cover-sub {
-                font-size: 0.4rem;
+                font-size: 0.42rem;
                 letter-spacing: 0.04em;
             }
 
@@ -1036,8 +1046,8 @@
             }
 
             .bible-3d {
-                width: 94px;
-                height: 124px;
+                width: 120px;
+                height: 160px;
                 margin: 0 auto 12px;
             }
 
@@ -1055,7 +1065,7 @@
             }
 
             .cover-sub {
-                font-size: 0.34rem;
+                font-size: 0.38rem;
                 letter-spacing: 0.03em;
                 margin-top: 6px;
             }
