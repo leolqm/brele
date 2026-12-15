@@ -451,50 +451,6 @@
             display: block;
         }
 
-        /* Responsive Design */
-        @media (max-width: 900px) {
-            aside {
-                transform: translateX(-100%);
-            }
-
-            aside.open {
-                transform: translateX(0);
-            }
-
-            main {
-                margin-left: 0;
-            }
-
-            .menu-toggle {
-                display: flex;
-            }
-
-            .close-sidebar {
-                display: block;
-            }
-
-            .verse-card {
-                padding: 20px;
-            }
-
-            .current-location {
-                font-size: 1.2rem;
-            }
-
-            .welcome-card {
-                padding: 26px 22px 30px;
-            }
-
-            .welcome-title {
-                font-size: 1.7rem;
-            }
-
-            .bible-3d {
-                width: 132px;
-                height: 176px;
-            }
-        }
-
         /* Scrollbar styling */
         ::-webkit-scrollbar {
             width: 6px;
@@ -522,10 +478,11 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
+            justify-content: flex-start;
             text-align: center;
             padding: 24px;
-            overflow: hidden;
+            overflow-y: auto;
+            overflow-x: hidden;
             transition: opacity 0.7s ease, transform 0.7s ease;
         }
 
@@ -563,6 +520,7 @@
             border: 1px solid rgba(255, 255, 255, 0.9);
             max-width: 520px;
             width: 100%;
+            margin: auto 0;
             animation: cardFadeIn 0.8s ease forwards;
         }
 
@@ -759,6 +717,332 @@
                 opacity: 0;
             }
         }
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            aside {
+                transform: translateX(-100%);
+            }
+
+            aside.open {
+                transform: translateX(0);
+            }
+
+            main {
+                margin-left: 0;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .close-sidebar {
+                display: block;
+            }
+
+            .verse-card {
+                padding: 20px;
+            }
+
+            .current-location {
+                font-size: 1.2rem;
+            }
+
+            .welcome-card {
+                padding: 26px 22px 30px;
+            }
+
+            .welcome-title {
+                font-size: 1.7rem;
+            }
+
+            .bible-3d {
+                width: 132px;
+                height: 176px;
+            }
+        }
+
+        /* Ajustes para móviles */
+        @media (max-width: 600px) {
+            body {
+                overflow-x: hidden;
+            }
+
+            header.top-nav {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+                padding: 10px 16px 12px;
+            }
+
+            .nav-left {
+                width: 100%;
+                gap: 12px;
+            }
+
+            .current-location {
+                flex: 1;
+                min-width: 0;
+                font-size: 1.3rem;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .chapter-controls {
+                width: 100%;
+                gap: 10px;
+            }
+
+            .chapter-select {
+                flex: 1;
+                min-width: 0;
+                text-align: center;
+                padding: 9px 10px;
+                font-size: 0.9rem;
+            }
+
+            .nav-btn {
+                width: 36px;
+                height: 36px;
+                flex-shrink: 0;
+            }
+
+            main {
+                min-width: 0;
+            }
+
+            .reader-content {
+                padding: 24px 14px 34px;
+            }
+
+            .verse-card {
+                padding: 18px 16px 22px;
+            }
+
+            .verse-text {
+                font-size: 1.05rem;
+                line-height: 1.8;
+                text-align: left;
+            }
+
+            .chapter-heading {
+                margin-bottom: 20px;
+                padding-bottom: 16px;
+            }
+
+            .chapter-heading .book-title {
+                font-size: 1.8rem;
+            }
+
+            .chapter-heading .chapter-label {
+                letter-spacing: 0.22em;
+            }
+
+            .passage-heading {
+                font-size: 1.08rem;
+                margin: 20px 0 9px;
+            }
+
+            aside {
+                width: min(310px, 86vw);
+            }
+
+            footer {
+                padding: 18px;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Portada compacta en pantallas bajas o apaisadas */
+        @media (max-height: 620px) {
+            .welcome-card {
+                padding: 18px 26px 20px;
+                max-height: 94vh;
+                overflow-y: auto;
+            }
+
+            .welcome-title {
+                font-size: 1.4rem;
+                margin-bottom: 4px;
+            }
+
+            .welcome-subtitle {
+                font-size: 0.85rem;
+                margin-bottom: 10px;
+            }
+
+            .welcome-verse {
+                font-size: 0.85rem;
+                padding: 8px 12px;
+                margin-bottom: 12px;
+            }
+
+            .bible-3d {
+                width: 104px;
+                height: 140px;
+                margin: 2px auto 18px;
+            }
+
+            .click-hint {
+                font-size: 0.8rem;
+                padding: 7px 14px;
+            }
+        }
+
+        /* Portada en horizontal (móvil apaisado) */
+        @media (max-height: 520px) and (orientation: landscape) {
+            .welcome-card {
+                display: grid;
+                grid-template-columns: 1fr 132px;
+                grid-template-areas:
+                    "title book"
+                    "subtitle book"
+                    "verse book"
+                    "hint book";
+                align-items: center;
+                gap: 2px 22px;
+                max-width: 660px;
+                padding: 14px 26px;
+                text-align: left;
+                max-height: none;
+                overflow: visible;
+            }
+
+            .welcome-title {
+                grid-area: title;
+                font-size: 1.45rem;
+                margin: 0;
+            }
+
+            .welcome-subtitle {
+                grid-area: subtitle;
+                margin: 0;
+                font-size: 0.82rem;
+            }
+
+            .welcome-verse {
+                grid-area: verse;
+                margin: 6px 0;
+                font-size: 0.78rem;
+                padding: 6px 10px;
+            }
+
+            .click-hint {
+                grid-area: hint;
+                justify-self: start;
+                font-size: 0.78rem;
+                padding: 6px 12px;
+            }
+
+            .bible-3d {
+                grid-area: book;
+                width: 102px;
+                height: 136px;
+                margin: 0 auto;
+            }
+
+            .cover-border {
+                inset: 7px;
+            }
+
+            .cover-cross {
+                font-size: 1.5rem;
+                margin-bottom: 5px;
+            }
+
+            .cover-title {
+                font-size: 0.92rem;
+            }
+
+            .cover-sub {
+                font-size: 0.42rem;
+                letter-spacing: 0.06em;
+                margin-top: 7px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .welcome-card {
+                padding: 22px 16px 26px;
+            }
+
+            .welcome-title {
+                font-size: 1.5rem;
+            }
+
+            .welcome-verse {
+                font-size: 0.9rem;
+                padding: 10px 12px;
+            }
+
+            .bible-3d {
+                width: 116px;
+                height: 154px;
+            }
+
+            .verse-text {
+                font-size: 1rem;
+            }
+
+            .chapter-heading .book-title {
+                font-size: 1.6rem;
+            }
+        }
+
+        /* Portada muy compacta para móviles pequeños */
+        @media (max-width: 380px) and (max-height: 700px) {
+            .welcome-card {
+                padding: 16px 16px 18px;
+            }
+
+            .welcome-title {
+                font-size: 1.35rem;
+                margin-bottom: 4px;
+            }
+
+            .welcome-subtitle {
+                font-size: 0.8rem;
+                margin-bottom: 8px;
+            }
+
+            .welcome-verse {
+                font-size: 0.78rem;
+                line-height: 1.4;
+                padding: 7px 10px;
+                margin-bottom: 10px;
+            }
+
+            .bible-3d {
+                width: 94px;
+                height: 124px;
+                margin: 0 auto 12px;
+            }
+
+            .cover-border {
+                inset: 7px;
+            }
+
+            .cover-cross {
+                font-size: 1.4rem;
+                margin-bottom: 4px;
+            }
+
+            .cover-title {
+                font-size: 0.88rem;
+            }
+
+            .cover-sub {
+                font-size: 0.4rem;
+                letter-spacing: 0.05em;
+                margin-top: 6px;
+            }
+
+            .click-hint {
+                font-size: 0.75rem;
+                padding: 6px 12px;
+            }
+        }
+
     </style>
 </head>
 <body class="welcome-lock">
