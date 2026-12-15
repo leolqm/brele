@@ -30,6 +30,8 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
         }
 
         body {
@@ -652,8 +654,10 @@
         .cover-sub {
             margin-top: 10px;
             font-size: 0.5rem;
-            letter-spacing: 0.18em;
+            line-height: 1.2;
+            letter-spacing: 0.12em;
             text-transform: uppercase;
+            white-space: nowrap;
             color: rgba(255, 230, 189, 0.75);
         }
 
@@ -759,6 +763,11 @@
                 width: 132px;
                 height: 176px;
             }
+
+            .cover-sub {
+                font-size: 0.43rem;
+                letter-spacing: 0.06em;
+            }
         }
 
         /* Ajustes para móviles */
@@ -845,6 +854,12 @@
 
             aside {
                 width: min(310px, 86vw);
+            }
+
+            .click-hint {
+                white-space: nowrap;
+                font-size: 0.82rem;
+                padding: 8px 14px;
             }
 
             footer {
@@ -955,8 +970,8 @@
             }
 
             .cover-sub {
-                font-size: 0.42rem;
-                letter-spacing: 0.06em;
+                font-size: 0.36rem;
+                letter-spacing: 0.03em;
                 margin-top: 7px;
             }
         }
@@ -978,6 +993,11 @@
             .bible-3d {
                 width: 116px;
                 height: 154px;
+            }
+
+            .cover-sub {
+                font-size: 0.4rem;
+                letter-spacing: 0.04em;
             }
 
             .verse-text {
@@ -1032,8 +1052,8 @@
             }
 
             .cover-sub {
-                font-size: 0.4rem;
-                letter-spacing: 0.05em;
+                font-size: 0.34rem;
+                letter-spacing: 0.03em;
                 margin-top: 6px;
             }
 

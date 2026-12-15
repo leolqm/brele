@@ -18,7 +18,7 @@ La lectura conserva el estilo rosado y muestra los **apartados originales de la 
      ```bash
      git init
      git add .
-     git commit -m "Mi página de la Biblia para Brenda"
+     git commit -m "Mi página de la Biblia"
      git branch -M main
      git remote add origin https://github.com/TU_USUARIO/biblia-brenda.git
      git push -u origin main
